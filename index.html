@@ -1,471 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANGLE OF THE SHIFT — Cryo-Acoustic DSP & Analog R&D | Batumi</title>
-<meta name="description" content="Kill Digital Harshness. Glue Flat Mixes. Check Translation in One Click. Boutique VST3 & JSFX plugins modeled from sub-zero Soviet analog hardware.">
-<style>
-  :root {
-    --bg: #0b0d0e;
-    --panel: #121518;
-    --panel-alt: #171b1f;
-    --border: #272d33;
-    --border-bright: #3c454e;
-    --text: #e2e6ea;
-    --muted: #8a95a0;
-    --amber: #ff9d2e;
-    --amber-dim: rgba(255, 157, 46, 0.14);
-    --cyan: #4deeea;
-    --cyan-dim: rgba(77, 238, 234, 0.12);
-    --red: #ff4b4b;
-    --green: #3ddc84;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANGLE OF THE SHIFT // Batumi Cryo-Acoustic & Analog DSP Lab</title>
+  <meta name="description" content="Boutique audio DSP and Soviet cryo-acoustic hardware modeling from Batumi, Georgia. Home of AOTS Frozen Mayak-233, Svema Glue, Beef Master, and Ob-303." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0d0e;
+      --bg-panel: #121518;
+      --bg-panel-alt: #161a1e;
+      --border-subtle: #23282e;
+      --border-strong: #323942;
+      --text-main: #e6eaee;
+      --text-muted: #8b95a1;
+      --accent-amber: #ff9d2e;
+      --accent-amber-dim: rgba(255, 157, 46, 0.14);
+      --accent-cryo: #4deeea;
+      --accent-cryo-dim: rgba(77, 238, 234, 0.12);
+      --accent-green: #39ff14;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    line-height: 1.55;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-    background-size: 32px 32px;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  a { color: var(--amber); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
 
-  .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  /* TOP TELEMETRY BAR */
-  .telemetry {
-    border-bottom: 1px solid var(--border);
-    background: #08090a;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    padding: 8px 0;
-    letter-spacing: 0.06em;
-  }
-  .telemetry-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-    align-items: center;
-  }
-  .status-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 8px var(--green);
-    margin-right: 6px;
-  }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  /* HEADER */
-  header {
-    border-bottom: 1px solid var(--border);
-    padding: 18px 0;
-    position: sticky;
-    top: 0;
-    background: rgba(11, 13, 14, 0.92);
-    backdrop-filter: blur(8px);
-    z-index: 100;
-  }
-  .nav-wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-  .brand {
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: 0.08em;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .brand-tag {
-    background: var(--amber);
-    color: #000;
-    padding: 2px 6px;
-    font-size: 11px;
-    font-weight: 800;
-  }
-  nav { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; }
-  nav a { color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  nav a:hover { color: var(--amber); text-decoration: none; }
+    /* TOP LAB BAR */
+    .lab-topbar {
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(11, 13, 14, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-  /* HERO */
-  .hero {
-    padding: 64px 0 48px;
-    border-bottom: 1px solid var(--border);
-  }
-  .kicker {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--cyan);
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    margin-bottom: 14px;
-  }
-  h1 {
-    font-size: clamp(2.1rem, 4.5vw, 3.5rem);
-    line-height: 1.08;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 20px;
-    max-width: 900px;
-  }
-  h1 span.accent { color: var(--amber); }
-  .hero-sub {
-    font-size: 1.12rem;
-    color: var(--muted);
-    max-width: 740px;
-    margin-bottom: 30px;
-  }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+    .lab-topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 700;
-    padding: 13px 22px;
-    border-radius: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    border: 1px solid transparent;
-    transition: 0.15s ease;
-  }
-  .btn-primary {
-    background: var(--amber);
-    color: #0b0d0e;
-    border-color: var(--amber);
-  }
-  .btn-primary:hover { background: #ffb156; text-decoration: none; }
-  .btn-secondary {
-    background: var(--panel);
-    color: var(--text);
-    border-color: var(--border-bright);
-  }
-  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); text-decoration: none; }
-  .btn-cyan {
-    background: var(--cyan-dim);
-    color: var(--cyan);
-    border-color: var(--cyan);
-  }
-  .btn-cyan:hover { background: var(--cyan); color: #0b0d0e; text-decoration: none; }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+    }
 
-  .spec-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-  .spec-cell {
-    background: var(--panel);
-    padding: 14px 16px;
-    font-family: var(--mono);
-  }
-  .spec-label { font-size: 10px; color: var(--muted); text-transform: uppercase; }
-  .spec-val { font-size: 14px; color: var(--text); font-weight: 700; margin-top: 3px; }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-cryo);
+      box-shadow: 0 0 10px var(--accent-cryo);
+    }
 
-  /* SECTIONS */
-  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-  .section-id {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--amber);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  h2 {
-    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      color: var(--text-muted);
+    }
 
-  /* A/B PLAYER */
-  .ab-box {
-    background: var(--panel);
-    border: 1px solid var(--border-bright);
-    padding: 24px;
-    border-radius: 4px;
-  }
-  .ab-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 1px dashed var(--border-bright);
-  }
-  .ab-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  .ab-tab {
-    background: var(--bg);
-    border: 1px solid var(--border-bright);
-    color: var(--muted);
-    padding: 14px 12px;
-    font-family: var(--mono);
-    text-align: left;
-    cursor: pointer;
-    border-radius: 3px;
-    transition: 0.15s;
-  }
-  .ab-tab strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 4px; }
-  .ab-tab span { font-size: 11px; display: block; }
-  .ab-tab.active {
-    border-color: var(--amber);
-    background: var(--amber-dim);
-  }
-  .ab-tab.active strong { color: var(--amber); }
-  .ab-tab.active[data-mode="cryo"] {
-    border-color: var(--cyan);
-    background: var(--cyan-dim);
-  }
-  .ab-tab.active[data-mode="cryo"] strong { color: var(--cyan); }
+    .nav-links a:hover {
+      color: var(--accent-amber);
+    }
 
-  .ab-controls {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 14px 16px;
-  }
-  .play-btn {
-    background: var(--amber);
-    color: #000;
-    border: none;
-    font-family: var(--mono);
-    font-weight: 800;
-    padding: 10px 18px;
-    cursor: pointer;
-    border-radius: 2px;
-    min-width: 110px;
-  }
-  .progress-wrap {
-    flex: 1;
-    min-width: 200px;
-    height: 10px;
-    background: #1d2227;
-    border: 1px solid var(--border-bright);
-    cursor: pointer;
-    position: relative;
-  }
-  .progress-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--amber);
-    transition: width 0.05s linear;
-  }
-  .time-readout {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .ab-note {
-    margin-top: 14px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
+    /* HERO */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
 
-  /* TRILOGY CARDS */
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 20px;
-  }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-radius: 3px;
-  }
-  .card:hover { border-color: var(--border-bright); }
-  .card-top { margin-bottom: 20px; }
-  .card-code {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 8px;
-  }
-  .card h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
-  .card-tagline {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--amber);
-    margin-bottom: 16px;
-  }
-  .psf-block {
-    border-top: 1px solid var(--border);
-    padding-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 14px;
-  }
-  .psf-item strong {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    display: block;
-    margin-bottom: 2px;
-  }
-  .psf-pain strong { color: var(--red); }
-  .psf-sol strong { color: var(--green); }
-  .psf-phys strong { color: var(--cyan); }
+    .spec-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cryo);
+      background: var(--accent-cryo-dim);
+      border: 1px solid rgba(77, 238, 234, 0.3);
+      padding: 5px 12px;
+      border-radius: 3px;
+      margin-bottom: 20px;
+    }
 
-  .card-footer {
-    border-top: 1px solid var(--border);
-    padding-top: 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
-  .price { font-family: var(--mono); font-size: 22px; font-weight: 800; }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      max-width: 860px;
+    }
 
-  /* BUNDLE BANNER */
-  .bundle-box {
-    margin-top: 24px;
-    background: linear-gradient(135deg, #161a1e 0%, #101316 100%);
-    border: 1px solid var(--amber);
-    padding: 28px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-  }
-  .bundle-info h3 { font-size: 1.5rem; margin-bottom: 6px; }
-  .bundle-info p { color: var(--muted); max-width: 640px; font-size: 14px; }
-  .bundle-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .price-old {
-    font-family: var(--mono);
-    text-decoration: line-through;
-    color: var(--muted);
-    font-size: 16px;
-  }
+    .hero h1 span.cryo {
+      color: var(--accent-cryo);
+    }
 
-  /* LEAD MAGNET */
-  .lead-box {
-    background: var(--panel-alt);
-    border: 1px solid var(--cyan);
-    padding: 28px;
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 24px;
-    align-items: center;
-  }
-  @media (max-width: 768px) {
-    .lead-box { grid-template-columns: 1fr; }
-    .ab-tabs { grid-template-columns: 1fr; }
-  }
-  .badge-free {
-    display: inline-block;
-    background: var(--cyan);
-    color: #000;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
-    margin-bottom: 10px;
-  }
-  .lead-specs {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 16px;
-    font-family: var(--mono);
-    font-size: 12px;
-  }
-  .lead-specs li { list-style: none; padding: 6px 0; border-bottom: 1px solid var(--border); }
-  .lead-specs li:last-child { border-bottom: none; }
+    .hero h1 span.amber {
+      color: var(--accent-amber);
+    }
 
-  /* TWO COL EXTRA */
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 20px;
-  }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
 
-  /* FOOTER */
-  footer {
-    padding: 40px 0;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-</style>
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent-amber);
+      color: #0b0d0e;
+    }
+
+    .btn-primary:hover {
+      background: #ffae4d;
+      transform: translateY(-1px);
+    }
+
+    .btn-cryo {
+      background: var(--accent-cryo-dim);
+      color: var(--accent-cryo);
+      border-color: rgba(77, 238, 234, 0.4);
+    }
+
+    .btn-cryo:hover {
+      background: rgba(77, 238, 234, 0.22);
+    }
+
+    .btn-outline {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    /* A/B AUDIO BENCH */
+    .bench-section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .bench-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .bench-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .bench-title {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-amber);
+      letter-spacing: 0.06em;
+    }
+
+    .bench-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .ab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ab-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 4px;
+      background: var(--bg-panel-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ab-btn.active {
+      background: var(--accent-cryo-dim);
+      color: var(--accent-cryo);
+      border-color: var(--accent-cryo);
+      box-shadow: 0 0 12px rgba(77, 238, 234, 0.15);
+    }
+
+    .ab-btn.play-toggle {
+      background: var(--accent-amber);
+      color: #0b0d0e;
+      border-color: var(--accent-amber);
+      min-width: 110px;
+    }
+
+    /* TRILOGY BUNDLE BANNER */
+    .bundle-section {
+      padding: 56px 0 24px;
+    }
+
+    .bundle-card {
+      background: linear-gradient(135deg, #14181c 0%, #0f1215 100%);
+      border: 1px solid var(--accent-amber);
+      border-radius: 6px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bundle-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-amber);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .bundle-card h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .bundle-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .bundle-list {
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-main);
+      display: grid;
+      gap: 6px;
+    }
+
+    .bundle-list li::before {
+      content: "▸ ";
+      color: var(--accent-amber);
+    }
+
+    .bundle-cta-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .price-old {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-new {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--accent-amber);
+    }
+
+    .price-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-cryo);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    /* UNITS GRID */
+    .units-section {
+      padding: 40px 0 64px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .unit-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease;
+    }
+
+    .unit-card:hover {
+      border-color: var(--accent-cryo);
+    }
+
+    .unit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .unit-code {
+      color: var(--accent-cryo);
+      font-weight: 700;
+    }
+
+    .unit-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .unit-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .unit-specs {
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-main);
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 12px;
+      margin-bottom: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .unit-specs li span {
+      color: var(--accent-amber);
+    }
+
+    .unit-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .unit-price {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    /* FREE LEAD MAGNET (OB-303) */
+    .free-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .free-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(77, 238, 234, 0.35);
+      border-radius: 6px;
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .free-info {
+      max-width: 680px;
+    }
+
+    .free-info h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 6px 0 10px;
+    }
+
+    .free-info p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .units-grid {
+        grid-template-columns: 1fr;
+      }
+      .bundle-card {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- TELEMETRY -->
-  <div class="telemetry">
-    <div class="container telemetry-inner">
-      <div><span class="status-dot"></span>LAB STATUS: ONLINE // BATUMI, GE (41.6168° N, 41.6367° E)</div>
-      <div>CHAMBER TEMP: -15.0 °C // K50-6 ESR DELTA: +380% // FORMATS: VST3 (WIN/MAC) + JSFX</div>
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <header>
-    <div class="container nav-wrap">
-      <div class="brand">
-        <span class="brand-tag">AOTS</span>
-        ANGLE OF THE SHIFT
-      </div>
-      <nav>
-        <a href="#audition">A/B Lab</a>
-        <a href="#trilogy">Trilogy DSP</a>
-        <a href="#free-radio">Free Ob-303</a>
-        <a href="#research">R&D / B2B</a>
+  <!-- TOP LAB BAR -->
+  <header class="lab-topbar">
+    <div class="container lab-topbar-inner">
+      <a href="#" class="brand-mark">
+        <span class="status-dot"></span>
+        <span>ANGLE OF THE SHIFT // AOTS</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#trilogy">TRILOGY BUNDLE</a>
+        <a href="#units">DSP UNITS</a>
+        <a href="#ob303">OB-303 (FREE)</a>
+        <a href="https://payhip.com/b/Njbl7" target="_blank" rel="noopener">STORE</a>
       </nav>
     </div>
   </header>
@@ -473,275 +553,179 @@
   <!-- HERO -->
   <section class="hero">
     <div class="container">
-      <div class="kicker">SOVIET CRYO-ACOUSTIC R&amp;D × MODERN DSP ARCHITECTURE</div>
-      <h1>Kill Digital Harshness. <span class="accent">Glue Flat Mixes.</span> Check Translation in One Click.</h1>
+      <div class="spec-badge">SPEC-24863 // BATUMI CRYO-ACOUSTIC &amp; ANALOG R&amp;D LAB</div>
+      <h1>Soviet Analog Physics Meets <span class="cryo">Cryogenic</span> <span class="amber">DSP</span>.</h1>
       <p class="hero-sub">
-        Boutique VST3 &amp; JSFX processors derived from deep-frozen Soviet analog hardware (-15 °C), magnetic tape physics, and transformer saturation. Zero bloatware. Pure physical circuit behavior.
+        Boutique zero-latency audio processors modeled from deep-frozen (-15.0 °C) Soviet tape decks, vintage magnetic formulations, and custom-modified console iron. Engineered in Batumi, Georgia.
       </p>
       <div class="hero-actions">
-        <a href="#trilogy" class="btn btn-primary">Explore The Trilogy — €69</a>
-        <a href="#free-radio" class="btn btn-cyan">Download Free Ob-303 Radio VST3</a>
-      </div>
-
-      <div class="spec-strip">
-        <div class="spec-cell">
-          <div class="spec-label">Primary Hardware</div>
-          <div class="spec-val">Mayak-233 / Kometa-212 / Helios</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-label">Thermal Protocol</div>
-          <div class="spec-val">-15 °C Cryo-ESR Shift</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-label">Plugin Formats</div>
-          <div class="spec-val">VST3 (Win / macOS) + JSFX</div>
-        </div>
-        <div class="spec-cell">
-          <div class="spec-label">CPU Overhead</div>
-          <div class="spec-val">&lt; 0.4% Zero-Latency DSP</div>
-        </div>
+        <a href="https://payhip.com/b/Njbl7" target="_blank" rel="noopener" class="btn btn-primary">
+          GET THE FULL TRILOGY — $69
+        </a>
+        <a href="https://payhip.com/b/Uf6BN" target="_blank" rel="noopener" class="btn btn-cryo">
+          FREE PLUGIN: AOTS OB-303 RADIO
+        </a>
+        <a href="#units" class="btn btn-outline">
+          EXPLORE UNITS 01–03
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- A/B PLAYER -->
-  <section id="audition">
+  <!-- PHASE-SYNCED A/B TEST BENCH -->
+  <section class="bench-section">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="section-id">// 01. ACOUSTIC VERIFICATION</div>
-          <h2>Instant Cryo-Circuit A/B Audition</h2>
+      <div class="bench-box">
+        <div class="bench-header">
+          <span class="bench-title">▸ LAB TEST BENCH // PHASE-SYNCED CRYO TRANSIENT A/B</span>
+          <span class="bench-meta">DUT: MAYAK-233 STEREO // K50-6 CAPACITOR ESR SHIFT</span>
         </div>
-        <div style="font-family: var(--mono); font-size: 12px; color: var(--muted);">
-          PHASE-ALIGNED 16-BIT PCM WAV COMPARISON
-        </div>
-      </div>
-
-      <div class="ab-box">
-        <div class="ab-header">
-          <strong style="font-family: var(--mono);">SIGNAL SOURCE: DRUM BUS + ANALOG SYNTH TRANSIENTS</strong>
-          <span id="active-badge" style="font-family: var(--mono); font-size: 12px; color: var(--amber);">MODE: [A] DRY BYPASS</span>
-        </div>
-
-        <div class="ab-tabs">
-          <button class="ab-tab active" data-mode="bypass" onclick="switchTrack('bypass')">
-            <strong>[A] DRY DIGITAL BYPASS</strong>
-            <span>Unprocessed source (bypass.wav)</span>
-          </button>
-          <button class="ab-tab" data-mode="room" onclick="switchTrack('room')">
-            <strong>[B] ROOM TEMP (+22 °C)</strong>
-            <span>Standard aged K50-6 circuit (room.wav)</span>
-          </button>
-          <button class="ab-tab" data-mode="cryo" onclick="switchTrack('cryo')">
-            <strong>[C] CRYO-FROZEN (-15 °C)</strong>
-            <span>3–5× ESR transient smoothing (cryo.wav)</span>
-          </button>
-        </div>
-
         <div class="ab-controls">
-          <button class="play-btn" id="playBtn" onclick="togglePlay()">▶ PLAY</button>
-          <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)">
-            <div class="progress-bar" id="progressBar"></div>
-          </div>
-          <div class="time-readout" id="timeReadout">00:00 / 00:00</div>
+          <button id="playToggle" class="ab-btn play-toggle">▶ PLAY LOOP</button>
+          <button class="ab-btn active" data-track="bypass">BYPASS (DRY)</button>
+          <button class="ab-btn" data-track="room">ROOM (+22.0 °C)</button>
+          <button class="ab-btn" data-track="cryo">CRYO (-15.0 °C)</button>
         </div>
-
-        <p class="ab-note">
-          * Switching between [A], [B], and [C] preserves exact playback sample position for blind transient comparison.
-        </p>
-
-        <!-- Direct root WAV files -->
-        <audio id="audio-bypass" src="bypass.wav" preload="auto" loop></audio>
-        <audio id="audio-room" src="room.wav" preload="auto" loop></audio>
-        <audio id="audio-cryo" src="cryo.wav" preload="auto" loop></audio>
+        <audio id="audio-bypass" src="bypass.wav" loop preload="auto"></audio>
+        <audio id="audio-room" src="room.wav" loop preload="auto"></audio>
+        <audio id="audio-cryo" src="cryo.wav" loop preload="auto"></audio>
       </div>
     </div>
   </section>
 
-  <!-- TRILOGY -->
-  <section id="trilogy">
+  <!-- TRILOGY BUNDLE -->
+  <section id="trilogy" class="bundle-section">
+    <div class="container">
+      <div class="bundle-card">
+        <div>
+          <span class="bundle-tag">COMPLETE STUDIO SUITE // SAVE $18</span>
+          <h2>The AOTS Cryo-Analog Trilogy Bundle</h2>
+          <p>
+            All three flagship processors in one unified chain—from deep-frozen transient smoothing to 3D Soviet tape cohesion and 40 Hz harmonic sub weight. Includes Serialized Technical Lab Passports (PDF).
+          </p>
+          <ul class="bundle-list">
+            <li>UNIT 01: AOTS Frozen Mayak-233 (-15.0 °C Cryo Transient Smoother)</li>
+            <li>UNIT 02: AOTS Svema Glue (3D Depth &amp; Svema/Tasma Tape Engine — Win + macOS)</li>
+            <li>UNIT 03: AOTS Beef Master (40 Hz Sub Weight, PM-01 Iron &amp; [OB-303 CHECK])</li>
+            <li>Serialized Technical Lab Passports (PDF) + Free Future macOS Updates</li>
+          </ul>
+        </div>
+        <div class="bundle-cta-box">
+          <div class="price-row">
+            <span class="price-old">$87</span>
+            <span class="price-new">$69</span>
+          </div>
+          <span class="price-note">ONE-TIME LICENSE // ZERO SUBSCRIPTIONS</span>
+          <a href="https://payhip.com/b/Njbl7" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+            BUY TRILOGY BUNDLE — $69
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDIVIDUAL DSP UNITS -->
+  <section id="units" class="units-section">
     <div class="container">
       <div class="section-head">
-        <div>
-          <div class="section-id">// 02. COMMERCIAL DSP LINEUP</div>
-          <h2>The Cryo-Analog Trilogy</h2>
-        </div>
-        <div style="font-family: var(--mono); font-size: 12px; color: var(--muted);">
-          PAIN → SOLUTION → HARDWARE PHYSICS
-        </div>
+        <h2>Flagship DSP Units</h2>
+        <span>SPEC-24863 // ZERO-LATENCY C++ DSP</span>
       </div>
 
-      <div class="grid-3">
-        <!-- PLUGIN 1 -->
-        <article class="card">
-          <div class="card-top">
-            <div class="card-code">
-              <span>UNIT 01 // TRANSIENT</span>
-              <span>GOST-233-CRYO</span>
-            </div>
-            <h3>Frozen Mayak-233</h3>
-            <div class="card-tagline">The Digital Harshness Killer &amp; Passive Transient Smoother</div>
-            <div class="psf-block">
-              <div class="psf-item psf-pain">
-                <strong>Pain</strong>
-                Digital hi-hats, cymbals, and harsh synth spikes pierce the ear while standard compressors kill punch.
-              </div>
-              <div class="psf-item psf-sol">
-                <strong>Solution</strong>
-                Silky, non-linear transient rounding that tames digital grit without dulling mix energy.
-              </div>
-              <div class="psf-item psf-phys">
-                <strong>Physics</strong>
-                Modeled from a Soviet Mayak-233-Stereo deck frozen to -15 °C, driving K50-6 electrolytic capacitor ESR up by 3–5×.
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <span class="price">€29</span>
-            <a href="#" class="btn btn-secondary">Get Mayak-233</a>
-          </div>
-        </article>
-
-        <!-- PLUGIN 2 -->
-        <article class="card">
-          <div class="card-top">
-            <div class="card-code">
-              <span>UNIT 02 // DEPTH &amp; GLUE</span>
-              <span>GOST-212-SVEMA</span>
-            </div>
-            <h3>Tropillo Tape</h3>
-            <div class="card-tagline">3D Mix Depth &amp; Psychoacoustic Glue Engine</div>
-            <div class="psf-block">
-              <div class="psf-item psf-pain">
-                <strong>Pain</strong>
-                In-the-box mixes sound flat and disconnected, while reverb washes out clarity and eats headroom.
-              </div>
-              <div class="psf-item psf-sol">
-                <strong>Solution</strong>
-                Cohesive 3D front-to-back depth and organic stem bonding with zero metallic reverb tails.
-              </div>
-              <div class="psf-item psf-phys">
-                <strong>Physics</strong>
-                Reel-to-reel Kometa-212 + Svema magnetic tape hysteresis paired with our modulated Cognitive Noise Canvas.
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <span class="price">€29</span>
-            <a href="#" class="btn btn-secondary">Get Tropillo Tape</a>
-          </div>
-        </article>
-
-        <!-- PLUGIN 3 -->
-        <article class="card">
-          <div class="card-top">
-            <div class="card-code">
-              <span>UNIT 03 // LOW-END &amp; CHECK</span>
-              <span>GOST-PM01-1GD40</span>
-            </div>
-            <h3>Helios Beef Master</h3>
-            <div class="card-tagline">Analog Low-End Weight + One-Click Phone/Car Mix Check</div>
-            <div class="psf-block">
-              <div class="psf-item psf-pain">
-                <strong>Pain</strong>
-                Sub-bass disappears on phone speakers and car stereos, forcing endless car-test exports.
-              </div>
-              <div class="psf-item psf-sol">
-                <strong>Solution</strong>
-                Dense harmonic low-end weight plus instant mono translation verification via the [OB-303 CHECK] switch.
-              </div>
-              <div class="psf-item psf-phys">
-                <strong>Physics</strong>
-                Helios console + Elektronika PM-01 mixer transformer iron coupled with an acoustic 1GD-40 Soviet speaker model.
-              </div>
-            </div>
-          </div>
-          <div class="card-footer">
-            <span class="price">€29</span>
-            <a href="#" class="btn btn-secondary">Get Helios Beef</a>
-          </div>
-        </article>
-      </div>
-
-      <!-- BUNDLE -->
-      <div class="bundle-box">
-        <div class="bundle-info">
-          <div class="section-id" style="margin-bottom: 4px;">COMPLETE LAB LICENSE // SAVE €18</div>
-          <h3>The AOTS Cryo-Analog Trilogy Bundle</h3>
-          <p>
-            Includes Frozen Mayak-233, Tropillo Tape, and Helios Beef Master (VST3 Windows / macOS Universal + REAPER JSFX) plus serialized GOST Technical Passport documentation.
-          </p>
-        </div>
-        <div class="bundle-cta">
+      <div class="units-grid">
+        <!-- UNIT 01 -->
+        <article class="unit-card">
           <div>
-            <div class="price-old">€87</div>
-            <div class="price" style="color: var(--amber); font-size: 28px;">€69</div>
+            <div class="unit-top">
+              <span class="unit-code">UNIT 01 // FMYK</span>
+              <span>WIN VST3 (MAC SOON)</span>
+            </div>
+            <h3>AOTS Frozen Mayak-233</h3>
+            <p class="unit-desc">
+              Cryo-acoustic transient smoother modeled from a Soviet Mayak-233-Stereo deck cooled to -15.0 °C. Tames harsh digital hi-hats and synth grit without killing punch.
+            </p>
+            <ul class="unit-specs">
+              <li><span>THERMAL MODE:</span> -15.0 °C Cryo vs +22.0 °C Room</li>
+              <li><span>PHYSICS:</span> K50-6 Electrolytic ESR Shift (3×–5×)</li>
+              <li><span>CONTROLS:</span> 4 Lab Knobs + 4 Thermal Switches</li>
+            </ul>
           </div>
-          <a href="#" class="btn btn-primary">Buy Full Trilogy</a>
-        </div>
+          <div class="unit-footer">
+            <span class="unit-price">$29</span>
+            <a href="https://payhip.com/b/1yqjE" target="_blank" rel="noopener" class="btn btn-outline">
+              BUY UNIT 01
+            </a>
+          </div>
+        </article>
+
+        <!-- UNIT 02 -->
+        <article class="unit-card">
+          <div>
+            <div class="unit-top">
+              <span class="unit-code">UNIT 02 // SVGL</span>
+              <span>WIN VST3 + MACOS UNIVERSAL</span>
+            </div>
+            <h3>AOTS Svema Glue</h3>
+            <p class="unit-desc">
+              3D front-to-back mix depth and authentic Soviet reel-to-reel tape cohesion (Kometa-212) paired with our Cognitive Noise Canvas psychoacoustic engine.
+            </p>
+            <ul class="unit-specs">
+              <li><span>FORMULATIONS:</span> Svema Type-6 &amp; Tasma Type-2</li>
+              <li><span>TAPE SPEEDS:</span> 19.05 cm/s &amp; 9.53 cm/s + Stereo/Mono</li>
+              <li><span>METERING:</span> 60 FPS Green CRT Lissajous Scope</li>
+            </ul>
+          </div>
+          <div class="unit-footer">
+            <span class="unit-price">$29</span>
+            <a href="https://payhip.com/b/msQIT" target="_blank" rel="noopener" class="btn btn-outline">
+              BUY UNIT 02
+            </a>
+          </div>
+        </article>
+
+        <!-- UNIT 03 -->
+        <article class="unit-card">
+          <div>
+            <div class="unit-top">
+              <span class="unit-code">UNIT 03 // BFMS</span>
+              <span>WIN VST3 (MAC SOON)</span>
+            </div>
+            <h3>AOTS Beef Master</h3>
+            <p class="unit-desc">
+              Massive analog low-end weight derived from a custom-modified Soviet console chain with Elektronika PM-01 transformer iron and instant small-speaker translation check.
+            </p>
+            <ul class="unit-specs">
+              <li><span>LOW END:</span> 40 Hz Sub Weight + 160 Hz Low Punch</li>
+              <li><span>IRON STAGE:</span> Asymmetric Elektronika PM-01 Saturation</li>
+              <li><span>TRANSLATION:</span> 60 FPS VU + One-Click [OB-303 CHECK]</li>
+            </ul>
+          </div>
+          <div class="unit-footer">
+            <span class="unit-price">$29</span>
+            <a href="https://payhip.com/b/95AVo" target="_blank" rel="noopener" class="btn btn-outline">
+              BUY UNIT 03
+            </a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- FREE LEAD MAGNET -->
-  <section id="free-radio">
+  <section id="ob303" class="free-section">
     <div class="container">
-      <div class="lead-box">
-        <div>
-          <span class="badge-free">FREE VST3 / JSFX / IR // €0 PWYW</span>
-          <h2 style="margin-bottom: 10px;">AOTS Ob-303 Soviet Kitchen Radio</h2>
-          <p style="color: var(--muted); margin-bottom: 18px;">
-            Authentic 1980s wired broadcast receiver model built around the legendary 1GD-40 paper cone driver. Drop it on your master bus to check midrange translation instantly—or push the input transformer for lo-fi texture.
+      <div class="free-card">
+        <div class="free-info">
+          <span class="spec-badge" style="margin-bottom: 6px;">UNIT 00 // FREE LAB UTILITY</span>
+          <h3>AOTS Ob-303 Soviet Kitchen Radio</h3>
+          <p>
+            Authentic acoustic emulation of the 1981 Soviet wired subscriber loudspeaker (1GD-40 driver + 30V line transformer). Check your mix translation on a brutal vintage mono speaker in one click—free or Pay What You Want.
           </p>
-          <a href="#" class="btn btn-cyan">Download Free via Payhip (Win / macOS)</a>
         </div>
-        <ul class="lead-specs">
-          <li><strong>ENGINE:</strong> JUCE + Faust C++ Real-Time DSP</li>
-          <li><strong>FORMATS:</strong> VST3 (Win/macOS), JSFX, 24-bit WAV IR</li>
-          <li><strong>TRANSDUCER:</strong> 1GD-40 Wired Radio Cabinet Resonance</li>
-          <li><strong>LICENSE:</strong> 100% Free for Commercial Productions</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH & B2B -->
-  <section id="research">
-    <div class="container">
-      <div class="section-head">
         <div>
-          <div class="section-id">// 03. FIELD ARCHIVES &amp; CUSTOM LAB</div>
-          <h2>Research, Sample Packs &amp; Analog Reamping</h2>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-top">
-            <div class="card-code"><span>PUBLICATION &amp; SAMPLES</span><span>ZENODO // EPOCH</span></div>
-            <h3>Cryo-Stochastic Audio Research &amp; Epoch Drums</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">
-              Read our open-access Zenodo preprint on sub-zero electrolytic ESR modulation and Cognitive Noise Canvas psychoacoustics, or grab the Epoch Drums hardware-printed percussion library.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span style="font-family: var(--mono); font-size: 12px; color: var(--muted);">DOI ARCHIVE + 24-BIT WAV</span>
-            <a href="#" class="btn btn-secondary">Read Papers &amp; Packs</a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-top">
-            <div class="card-code"><span>BATUMI HARDWARE RACK</span><span>B2B / MASTERING</span></div>
-            <h3>Sub-Zero Analog Stem Printing &amp; Mastering</h3>
-            <p style="color: var(--muted); font-size: 14px; margin-top: 8px;">
-              Send your digital stems or master bus through our physical cryo-chamber Mayak-233, Kometa-212 reel-to-reel, and modified Helios/PM-01 analog chain in Batumi.
-            </p>
-          </div>
-          <div class="card-footer">
-            <span style="font-family: var(--mono); font-size: 12px; color: var(--muted);">CUSTOM TURNAROUND</span>
-            <a href="#" class="btn btn-secondary">Book Lab Session</a>
-          </div>
+          <a href="https://payhip.com/b/Uf6BN" target="_blank" rel="noopener" class="btn btn-cryo">
+            DOWNLOAD FREE ($0+)
+          </a>
         </div>
       </div>
     </div>
@@ -750,100 +734,62 @@
   <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 ANGLE OF THE SHIFT (AOTS) — CRYO-ACOUSTIC R&amp;D LAB, BATUMI, GEORGIA</div>
-      <div>VST3 IS A TRADEMARK OF STEINBERG MEDIA TECHNOLOGIES GMBH.</div>
+      <div>ANGLE OF THE SHIFT (AOTS) // BATUMI R&amp;D LAB, GEORGIA</div>
+      <div>SPEC-24863 // ALL RIGHTS RESERVED</div>
     </div>
   </footer>
 
-<script>
-  const tracks = {
-    bypass: document.getElementById('audio-bypass'),
-    room: document.getElementById('audio-room'),
-    cryo: document.getElementById('audio-cryo')
-  };
+  <!-- PHASE-SYNCED A/B PLAYER SCRIPT -->
+  <script>
+    const tracks = {
+      bypass: document.getElementById('audio-bypass'),
+      room: document.getElementById('audio-room'),
+      cryo: document.getElementById('audio-cryo')
+    };
+    const playToggle = document.getElementById('playToggle');
+    const modeButtons = document.querySelectorAll('.ab-btn[data-track]');
+    let currentMode = 'bypass';
+    let isPlaying = false;
 
-  const labels = {
-    bypass: 'MODE: [A] DRY BYPASS',
-    room: 'MODE: [B] ROOM TEMP (+22 °C)',
-    cryo: 'MODE: [C] CRYO-FROZEN (-15 °C)'
-  };
-
-  let currentMode = 'bypass';
-  let isPlaying = false;
-
-  const playBtn = document.getElementById('playBtn');
-  const progressBar = document.getElementById('progressBar');
-  const timeReadout = document.getElementById('timeReadout');
-  const activeBadge = document.getElementById('active-badge');
-
-  function formatTime(sec) {
-    if (!isFinite(sec)) return '00:00';
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-  }
-
-  function switchTrack(mode) {
-    if (mode === currentMode) return;
-    const prevAudio = tracks[currentMode];
-    const nextAudio = tracks[mode];
-    const savedTime = prevAudio.currentTime || 0;
-
-    prevAudio.pause();
-    currentMode = mode;
-
-    document.querySelectorAll('.ab-tab').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mode === mode);
-    });
-
-    activeBadge.textContent = labels[mode];
-    activeBadge.style.color = mode === 'cryo' ? 'var(--cyan)' : 'var(--amber)';
-    progressBar.style.background = mode === 'cryo' ? 'var(--cyan)' : 'var(--amber)';
-
-    if (isFinite(nextAudio.duration) && nextAudio.duration > 0) {
-      nextAudio.currentTime = savedTime % nextAudio.duration;
-    } else {
-      nextAudio.currentTime = savedTime;
-    }
-
-    if (isPlaying) {
-      nextAudio.play().catch(() => {});
-    }
-  }
-
-  function togglePlay() {
-    const audio = tracks[currentMode];
-    if (isPlaying) {
-      audio.pause();
-      isPlaying = false;
-      playBtn.textContent = '▶ PLAY';
-    } else {
-      audio.play().then(() => {
-        isPlaying = true;
-        playBtn.textContent = '❚❚ PAUSE';
-      }).catch(() => {
-        timeReadout.textContent = 'LOAD WAV FILES IN ROOT';
+    function updateVolumes() {
+      Object.keys(tracks).forEach(key => {
+        if (tracks[key]) {
+          tracks[key].volume = (key === currentMode) ? 1.0 : 0.0;
+        }
       });
     }
-  }
 
-  function seekAudio(e) {
-    const rect = document.getElementById('progressWrap').getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const audio = tracks[currentMode];
-    if (isFinite(audio.duration) && audio.duration > 0) {
-      audio.currentTime = ratio * audio.duration;
-    }
-  }
+    playToggle.addEventListener('click', () => {
+      if (!isPlaying) {
+        updateVolumes();
+        Object.values(tracks).forEach(audio => {
+          if (audio) {
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+          }
+        });
+        isPlaying = true;
+        playToggle.textContent = '■ STOP LOOP';
+      } else {
+        Object.values(tracks).forEach(audio => {
+          if (audio) {
+            audio.pause();
+            audio.currentTime = 0;
+          }
+        });
+        isPlaying = false;
+        playToggle.textContent = '▶ PLAY LOOP';
+      }
+    });
 
-  setInterval(() => {
-    const audio = tracks[currentMode];
-    if (audio && isFinite(audio.duration) && audio.duration > 0) {
-      const pct = (audio.currentTime / audio.duration) * 100;
-      progressBar.style.width = pct + '%';
-      timeReadout.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
-    }
-  }, 80);
-</script>
+    modeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modeButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMode = btn.dataset.track;
+        updateVolumes();
+      });
+    });
+  </script>
 </body>
 </html>
